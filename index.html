@@ -1,0 +1,363 @@
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+        background: linear-gradient(135deg, #6e8efb, #a777e3);
+        color: #333;
+        min-height: 100vh;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        }
+        
+        .container {
+        max-width: 1200px;
+        width: 100%;
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 20px;
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        overflow: hidden;
+        margin: 40px auto;
+        }
+        
+        header {
+        text-align: center;
+        padding: 40px 20px;
+        background: linear-gradient(to right, #6c63ff, #4a43c9);
+        color: white;
+        }
+        
+        .avatar {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        border: 5px solid rgba(255, 255, 255, 0.3);
+        margin: 0 auto 20px;
+        overflow: hidden;
+        background: #f5f7fa;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        }
+        
+        .avatar i {
+        font-size: 60px;
+        color: #6c63ff;
+        }
+        
+        h1 {
+        font-size: 2.5rem;
+        margin-bottom: 10px;
+        }
+        
+        .tagline {
+        font-size: 1.2rem;
+        opacity: 0.9;
+        max-width: 600px;
+        margin: 0 auto;
+        }
+        
+        /* Buttons */
+        .buttons {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
+        padding: 30px 20px;
+        background: #f8f9fa;
+        }
+        
+        .btn {
+        position: relative;
+        padding: 14px 28px;
+        border: none;
+        border-radius: 50px;
+        cursor: pointer;
+        font-size: 1rem;
+        font-weight: 600;
+        color: #fff;
+        transition: all 0.3s ease;
+        overflow: hidden;
+        min-width: 160px;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.12);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        }
+        
+        .btn-portfolio { 
+        background: linear-gradient(to right, #6c63ff, #4a43c9); 
+        }
+        
+        .btn-github { 
+        background: linear-gradient(to right, #333, #555); 
+        }
+        
+        .btn-linkedin { 
+        background: linear-gradient(to right, #0a66c2, #084a8e); 
+        }
+        
+        .btn-mail { 
+        background: linear-gradient(to right, #ff4d4d, #d8363a); 
+        }
+        
+        .btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+        }
+        
+        .btn:active {
+        transform: translateY(1px);
+        }
+        
+        /* Ripple Effect (Portfolio button only) */
+        .ripple {
+        position: relative;
+        overflow: hidden;
+        }
+        
+        .ripple-effect {
+        position: absolute;
+        border-radius: 50%;
+        background-color: rgba(255, 255, 255, 0.4);
+        transform: scale(0);
+        animation: ripple-animation 0.6s linear;
+        }
+        
+        @keyframes ripple-animation {
+        to {
+            transform: scale(2.5);
+            opacity: 0;
+        }
+        }
+        
+        /* Tap Ripple Hint (Portfolio only) */
+        .btn-portfolio::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.5);
+        transform: translate(-50%, -50%) scale(0);
+        animation: tapRipple 1.5s ease-out infinite; /* 3 times only */
+        pointer-events: none;
+        }
+        
+        @keyframes tapRipple {
+        0% {
+            transform: translate(-50%, -50%) scale(0.3);
+            opacity: 0.8;
+        }
+        70% {
+            transform: translate(-50%, -50%) scale(1.3);
+            opacity: 0;
+        }
+        100% {
+            opacity: 0;
+        }
+        }
+        
+        /* Project Gallery */
+        .gallery {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 25px;
+        padding: 40px;
+        }
+        
+        .card {
+        position: relative;
+        overflow: hidden;
+        border-radius: 15px;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.12);
+        cursor: pointer;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        background: white;
+        height: 250px;
+        }
+        
+        .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+        
+        .card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.5s ease;
+        }
+        
+        .card:hover img {
+        transform: scale(1.08);
+        }
+        
+        .overlay {
+        position: absolute;
+        top: 0; 
+        left: 0;
+        width: 100%; 
+        height: 100%;
+        background: linear-gradient(to top, rgba(0,0,0,0.8), rgba(0,0,0,0.2));
+        color: #fff;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-end;
+        padding: 20px;
+        opacity: 0;
+        transition: opacity 0.4s ease;
+        }
+        
+        .card:hover .overlay {
+        opacity: 1;
+        }
+        
+        .project-title {
+        font-size: 1.4rem;
+        font-weight: 700;
+        margin-bottom: 8px;
+        }
+        
+        .project-desc {
+        font-size: 0.9rem;
+        opacity: 0.9;
+        margin-bottom: 15px;
+        text-align: center;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+        h1 { font-size: 2rem; }
+        .tagline { font-size: 1rem; }
+        .buttons { flex-direction: column; align-items: center; }
+        .btn { width: 100%; max-width: 280px; }
+        .gallery { grid-template-columns: 1fr; padding: 20px; }
+        }
+        
+        @media (max-width: 400px) {
+        .btn { font-size: 0.9rem; padding: 12px 20px; min-width: 140px; }
+        .card { height: 220px; }
+        }
+        
+        footer {
+        margin-top: 20px;
+        color: white;
+        text-align: center;
+        padding: 20px;
+        font-size: 0.9rem;
+        opacity: 0.8;
+        }
+    </style>
+    </head>
+    <body>
+    <div class="container">
+        <header>
+        <div class="avatar">
+            <i class="fas fa-user"></i>
+        </div>
+        <h1>Alex Morgan</h1>
+        <p class="tagline">Frontend Developer & UI/UX Designer creating engaging digital experiences</p>
+        </header>
+
+        <!-- Buttons -->
+        <div class="buttons">
+        <button class="btn btn-portfolio ripple" id="portfolioBtn">
+            <i class="fas fa-briefcase"></i> Portfolio
+        </button>
+        <button class="btn btn-github" onclick="window.open('https://github.com/','_blank')">
+            <i class="fab fa-github"></i> GitHub
+        </button>
+        <button class="btn btn-linkedin" onclick="window.open('https://linkedin.com/','_blank')">
+            <i class="fab fa-linkedin"></i> LinkedIn
+        </button>
+        <button class="btn btn-mail" onclick="window.location.href='mailto:contact@example.com'">
+            <i class="fas fa-envelope"></i> Mail
+        </button>
+        </div>
+
+        <!-- Project Gallery -->
+        <div class="gallery">
+        <div class="card" onclick="window.open('https://example.com/project1','_blank')">
+            <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="E-Commerce App">
+            <div class="overlay">
+            <div class="project-title">E-Commerce App</div>
+            <div class="project-desc">Mobile shopping experience with intuitive UI</div>
+            </div>
+        </div>
+        <div class="card" onclick="window.open('https://example.com/project2','_blank')">
+            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Analytics Dashboard">
+            <div class="overlay">
+            <div class="project-title">Analytics Dashboard</div>
+            <div class="project-desc">Data visualization for business metrics</div>
+            </div>
+        </div>
+        <div class="card" onclick="window.open('https://example.com/project3','_blank')">
+            <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Health App">
+            <div class="overlay">
+            <div class="project-title">Health & Fitness App</div>
+            <div class="project-desc">Track workouts and nutrition goals</div>
+            </div>
+        </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2023 Alex Morgan. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Ripple effect for portfolio button only
+        document.getElementById('portfolioBtn').addEventListener('click', function(e) {
+        // Remove any existing ripple effects
+        const existingRipples = this.querySelectorAll('.ripple-effect');
+        existingRipples.forEach(ripple => {
+            ripple.remove();
+        });
+        
+        // Create new ripple effect
+        const ripple = document.createElement('span');
+        ripple.classList.add('ripple-effect');
+        
+        // Position the ripple
+        const diameter = Math.max(this.clientWidth, this.clientHeight);
+        const radius = diameter / 2;
+        
+        const x = e.clientX - this.getBoundingClientRect().left - radius;
+        const y = e.clientY - this.getBoundingClientRect().top - radius;
+        
+        ripple.style.width = ripple.style.height = `${diameter}px`;
+        ripple.style.left = `${x}px`;
+        ripple.style.top = `${y}px`;
+        
+        this.appendChild(ripple);
+        
+        // Remove the ripple after animation completes
+        setTimeout(() => {
+            ripple.remove();
+        }, 600);
+        
+        // Open portfolio (you can change this URL)
+        window.open('https://example.com/portfolio', '_blank');
+        });
+    </script>
+    </body>
+    </html>
